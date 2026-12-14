@@ -52,12 +52,22 @@ In the Unity Editor, the controller writes session records to `Assets/StreamingA
 
 ## Project and contact
 
-**[Advancing Neurofeedback for Tinnitus (ANT)](https://data.snf.ch/grants/grant/208164)** is a research project funded by the Swiss National Science Foundation (SNF). The project consortium comprises five partners.
+**[Advancing Neurofeedback for Tinnitus (ANT)](https://data.snf.ch/grants/grant/208164)** is funded by the Swiss National Science Foundation (SNSF, or SNF in German for *Schweizerischer Nationalfonds*).
 
-- EPFL+ECAL Lab
-- University of Zurich (UZH)
-- University Hospital Zurich (USZ)
-- Bern University of Applied Sciences (BFH)
-- University of Fribourg (UFR)
+### Project partners
+
+The five partners in the [ANT consortium](https://epfl-ecal-lab.ch/research-projects/advancing-neurofeedback-in-tinnitus/) study how the design of visual feedback shapes the neurofeedback training experience.
+
+| Abbreviation used in this study | Full name | English name |
+| --- | --- | --- |
+| **EPFL+ECAL Lab** | École polytechnique fédérale de Lausanne (EPFL) and École cantonale d’art de Lausanne (ECAL) | Swiss Federal Institute of Technology Lausanne and Lausanne University of Art and Design |
+| **UZH** | Universität Zürich | University of Zurich |
+| **USZ** | Universitätsspital Zürich | University Hospital Zurich |
+| **BFH** | Berner Fachhochschule | Bern University of Applied Sciences |
+| **UFR** | Université de Fribourg / Universität Freiburg | University of Fribourg |
+
+The **EPFL+ECAL Lab** designs and evaluates visual representations of brain activity. **UZH** and **USZ** contribute expertise in clinical neuroscience. **BFH** and **UFR** contribute expertise in cognitive psychology and user experience evaluation.
+
+### Contact
 
 For questions, contact [Delphine Ribes](mailto:delphine.ribes@epfl.ch).
