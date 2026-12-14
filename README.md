@@ -4,7 +4,15 @@ How do feedback design, perceived success, and individual motivation affect how 
 
 This study is part of **Advancing Neurofeedback for Tinnitus (ANT)**. The examiner uses Unity to select the study condition and record session data. The participant watches feedback in TouchDesigner and decides when to start and stop the voluntary phase.
 
-[Watch the participant’s visual feedback in TouchDesigner (MP4, 115 MB)](Documentation/Screen%20Recording%202026-12-14%20144747.mp4)
+## What the participant sees
+
+The circle provides **continuous feedback**. Its outline grows thicker as simulated performance improves and thinner as it declines.
+
+A **firework-like burst** of fine lines occasionally appears over the circle. The [feedback condition](#feedback-conditions) determines what triggers the burst. In the clip below (0:45–1:00), watch the upper right of the circle a few seconds into the animation.
+
+![The circle changes thickness as fine lines briefly fan out beyond its upper-right edge.](Documentation/Feedback.gif)
+
+[Watch the full TouchDesigner recording (MP4, 115 MB)](Documentation/Screen%20Recording%202026-12-14%20144747.mp4)
 
 [![Study diagram showing Unity sending OSC commands to TouchDesigner, participant controls, SQLite logging, and passive EEG recording](Documentation/StudyDiagram.png)](Documentation/StudyDiagram.png)
 
@@ -29,14 +37,14 @@ The default setup uses one computer with two displays. Unity sends Open Sound Co
 
 ### Feedback conditions
 
-The feedback condition determines when a feedback event occurs during training. The examiner selects the overall simulated session outcome (**Success** or **Failed**) separately.
+Each condition uses the same burst effect. The examiner selects its trigger separately from the overall simulated session outcome (**Success** or **Failed**).
 
-| Feedback code | Condition | What triggers a feedback event? |
+| Feedback code | Condition | What triggers the burst? |
 | --- | --- | --- |
 | `Tbor` | Boring button | The participant presses the **Boring** button to indicate that they feel bored. |
-| `Tgoo` | Good performance | The simulated feedback indicates that the participant is performing exceptionally well. |
-| `Tbad` | Bad performance | The simulated feedback indicates that the participant is performing exceptionally poorly. |
-| `Tpas` | Passive trigger | The system triggers an event at random, independently of the participant's performance or button presses. |
+| `Tgoo` | Good performance | Simulated performance reaches an exceptionally high level. |
+| `Tbad` | Bad performance | Simulated performance drops to an exceptionally low level. |
+| `Tpas` | Passive trigger | The burst appears at random, independently of performance or button presses. |
 
 ## Session data
 
