@@ -4,6 +4,8 @@ How do feedback design, perceived success, and individual motivation affect how 
 
 This study is part of **Advancing Neurofeedback for Tinnitus (ANT)**. The examiner uses Unity to select the study condition and record session data. The participant watches feedback in TouchDesigner and decides when to start and stop the voluntary phase.
 
+[Watch the participant’s visual feedback in TouchDesigner (MP4, 115 MB)](Documentation/Screen%20Recording%202026-12-14%20144747.mp4)
+
 [![Study diagram showing Unity sending OSC commands to TouchDesigner, participant controls, SQLite logging, and passive EEG recording](Documentation/StudyDiagram.png)](Documentation/StudyDiagram.png)
 
 [Open the full-size diagram](Documentation/StudyDiagram.png) · [Examiner screen](Documentation/ScreenShotUnityUI.png) · [Participant screen](Documentation/ScreenShotTouchDesignerUI.png)
