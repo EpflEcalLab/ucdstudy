@@ -1,50 +1,53 @@
-# README
+# ANT Sham Feedback Study
 
-This repository has been created for the Sham Feedback Study in the context of the
-**Advancing Neurofeedback for Tinnitus project (ANT)**.
+How do feedback design, perceived success, and individual motivation affect how people feel during sham neurofeedback training and how long they choose to continue?
 
-EPFL+ECAL Lab, in collaboration with research groups from the domains of clinical neuroscience (University of Zurich, UZH, and University Hospital Zurich, USZ) and cognitive psychology and user experience evaluation (Bern University of Applied Sciences, BFH, and University of Fribourg, UFR), investigates neurofeedback therapy for tinnitus from a multidisciplinary perspective.
+This study is part of **Advancing Neurofeedback for Tinnitus (ANT)**. The examiner uses Unity to select the study condition and record session data. The participant watches feedback in TouchDesigner and decides when to start and stop the voluntary phase.
 
-Within the ANT project, several studies investigate how the design and delivery of neurofeedback influence users' perception, engagement, and training experience.
+[![Study diagram showing Unity sending OSC commands to TouchDesigner, participant controls, SQLite logging, and passive EEG recording](Documentation/StudyDiagram.png)](Documentation/StudyDiagram.png)
 
-The study associated with this repository investigates how categorical feedback design, perceived success, and individual motivational disposition influence affective responses, user experience, and behavioral perseverance during sham neurofeedback training.
+[Open the full-size diagram](Documentation/StudyDiagram.png) · [Examiner screen](Documentation/ScreenShotUnityUI.png) · [Participant screen](Documentation/ScreenShotTouchDesignerUI.png)
 
-This project is financed by the **Swiss National Science Foundation (SNSF)**.
+## Set up the two displays
 
-### What is this repository for? ###
+The default setup uses one computer with two displays. Unity sends Open Sound Control (OSC) messages to TouchDesigner. If you use separate computers, configure the OSC destination and listening port in both projects.
 
-The repository contains the Unity project used to set up TouchDesigner and collect data.
+1. Install **Unity 2022.3.5f1** and **TouchDesigner**. Use Git LFS when cloning the repository to retrieve project assets.
+2. Open [ANT_Sham_Export.toe](TouchDesigner/ANT_Sham_Export.toe) in TouchDesigner and place the participant view on display 2.
+3. In Unity Hub, open [ANTshamfeedbackController](UnityController/ANTshamfeedbackController). Open the [UI scene](UnityController/ANTshamfeedbackController/Assets/Scenes/UI.unity) and enter Play mode on display 1.
+4. Run a test session with a dummy ID. Check that TouchDesigner responds to **START** and that Unity receives the participant's spacebar presses. Keep the Unity Game view focused during the test.
 
-<p align="center">
-  <img src="Documentation/StudyDiagram.png" alt="Scheme summarizing the study and its interfaces">
-</p>
+> **Check the timer before collecting data.** The current [Unity controller](UnityController/ANTshamfeedbackController/Assets/Script/UIManager.cs) uses a fixed **5-second** mandatory phase. The code that reads the duration field is commented out. Changing the displayed value has no effect.
 
-* TouchDesigner can be set-up to choose 
-* the type of feedback (Tbor, Tgoo, Tbad, Tpas)
-* the type of NFB session, successful or non successful
-* the lenght of the mandatory session
+## Run a session
 
-1. Examiner has to choose one of the option of the interface 
-2. Examiner must set the participant ID
-3. Examnier press the start button
+1. **Examiner** — Enter the participant ID, select the assigned feedback condition, and choose **Success** or **Failed** for the simulated outcome.
+2. **Examiner** — Press **START**. The participant watches the feedback on display 2 until the mandatory phase ends automatically.
+3. **Participant** — Press **Space** to begin the voluntary phase. Press **Space** again at any time to end it.
 
-* When the button start is pressed on the Unity Interface, the experiment is launched and participant must look at the TouchDesigner Interface
-* Once the mandatory session is over, Unity stop touchDesigner and wait for participant to press spaceBar to start the free session
-* The participant can stop the free session any time by pressing again the spacebar.
+### Feedback conditions
 
-### How do I get set up? ###
+The feedback condition determines when a feedback event occurs during training. The examiner selects the overall simulated session outcome (**Success** or **Failed**) separately.
 
-Two screens are required, one for the Unity (Screen 1), one for TouchDesigner (screen 2)
+| Feedback code | Condition | What triggers a feedback event? |
+| --- | --- | --- |
+| `Tbor` | Boring button | The participant presses the **Boring** button to indicate that they feel bored. |
+| `Tgoo` | Good performance | The simulated feedback indicates that the participant is performing exceptionally well. |
+| `Tbad` | Bad performance | The simulated feedback indicates that the participant is performing exceptionally poorly. |
+| `Tpas` | Passive trigger | The system triggers an event at random, independently of the participant's performance or button presses. |
 
-* Check Unity Version and download the correct one
-* Download TouchDesigner.
-* Open Unity
-* Open TouchDesigner Project: "ANT_Sham_Export.toe"
+## Session data
 
-Comminication between Unity and TouchDesigner is set-up to work on the same computer
-Adjstements in both Unity and TouchDesigner project are necessary to make them communicate between differente computer
+In the Unity Editor, the controller writes session records to `Assets/StreamingAssets/database.sqlite` inside the Unity project. The database is tracked by Git. Keep participant records out of commits.
 
-### Who do I talk to? ###
+## Project and contact
 
-For questions please contact
-delphine.ribes@epfl.ch
+**[Advancing Neurofeedback for Tinnitus (ANT)](https://data.snf.ch/grants/grant/208164)** is a research project funded by the Swiss National Science Foundation (SNF). The project consortium comprises five partners.
+
+- EPFL+ECAL Lab
+- University of Zurich (UZH)
+- University Hospital Zurich (USZ)
+- Bern University of Applied Sciences (BFH)
+- University of Fribourg (UFR)
+
+For questions, contact [Delphine Ribes](mailto:delphine.ribes@epfl.ch).
